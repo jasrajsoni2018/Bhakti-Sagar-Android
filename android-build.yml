@@ -38,7 +38,15 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
           test -s "$KEYSTORE_FILE"
-
+      - name: Verify signing key
+        run: |
+          keytool -certreq \
+            -keystore upload-key.jks \
+            -alias "$KEY_ALIAS" \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            -file /tmp/test-signing.csr
+          echo "Signing key verified"
       - name: Build signed APK and AAB
         run: gradle assembleDebug bundleRelease
 
