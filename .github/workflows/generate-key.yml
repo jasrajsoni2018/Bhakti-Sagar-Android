@@ -1,0 +1,33 @@
+
+name: Generate Bhakti Sagar Signing Key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate keystore
+        run: |
+          keytool -genkeypair \
+            -v \
+            -keystore bhakti-sagar-upload.jks \
+            -alias bhaktisagar \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "${{ secrets.KEYSTORE_PASSWORD }}" \
+            -keypass "${{ secrets.KEY_PASSWORD }}" \
+            -dname "CN=Bhakti Sagar, OU=App, O=Bhakti Sagar, L=Jaipur, ST=Rajasthan, C=IN"
+
+      - name: Save keystore securely
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bhakti-Sagar-Keystore
+          path: bhakti-sagar-upload.jks
+          retention-days: 1
+          
