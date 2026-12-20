@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "भक्ति सागर",
+  "short_name": "भक्ति सागर",
+  "description": "हिंदी में आरती, भजन, मंत्र, स्तुति, पंचांग, पूजा विधि और सुविचार का सरल संग्रह।",
+  "lang": "hi",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8ed",
+  "theme_color": "#8b1e16",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#8b1e16">
+  <meta name="description" content="भक्ति सागर — आरती, मौलिक भजन, मंत्र, चालीसा, स्तुति, पूजा विधि, पंचांग और दैनिक सुविचार का सरल हिंदी संग्रह।">
+  <title>भक्ति सागर</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-mark" aria-hidden="true">ॐ</div>
+    <div><h1>भक्ति सागर</h1><p>आपकी दैनिक भक्ति का साथी</p></div>
+    <button id="installBtn" class="icon-button" hidden aria-label="ऐप इंस्टॉल करें">↓</button>
+  </header>
+
+  <main class="container">
+    <section class="welcome-card">
+      <p class="eyebrow">जय श्री राम 🚩</p>
+      <h2 id="greeting">आपका दिन मंगलमय हो</h2>
+      <p id="todayDate" class="muted"></p>
+      <div class="thought-box"><span>आज का सुविचार</span><p id="dailyThought">श्रद्धा और धैर्य से हर दिन को बेहतर बनाया जा सकता है।</p></div>
+      <button class="primary-button" data-open="thoughts">सुविचार देखें</button>
+    </section>
+
+    <section class="section-heading"><div><p class="eyebrow">भक्ति का संसार</p><h2>क्या पढ़ना चाहेंगे?</h2></div></section>
+    <section id="categoryGrid" class="category-grid" aria-label="भक्ति श्रेणियाँ">
+      <button class="category-card" data-open="aarti"><span>🪔</span><strong>आरती और प्रार्थना</strong><small>पारंपरिक आरती और मौलिक प्रार्थना</small></button>
+      <button class="category-card" data-open="bhajan"><span>🎵</span><strong>भजन संग्रह</strong><small>मौलिक भक्ति गीत</small></button>
+      <button class="category-card" data-open="mantra"><span>📿</span><strong>मंत्र और जाप</strong><small>मंत्र और 108 जाप</small></button>
+      <button class="category-card" data-open="chalisa"><span>📖</span><strong>चालीसा संग्रह</strong><small>स्रोत से पूरा पाठ पढ़ें</small></button>
+      <button class="category-card" data-open="stuti"><span>🙏</span><strong>स्तुति संग्रह</strong><small>स्तुति और प्रार्थना</small></button>
+      <button class="category-card" data-open="thoughts"><span>🌸</span><strong>दैनिक सुविचार</strong><small>नाम सहित शुभकामना</small></button>
+      <button class="category-card" data-open="panchang"><span>📅</span><strong>दैनिक पंचांग</strong><small>शहर और तारीख चुनें</small></button>
+      <button class="category-card" data-open="puja"><span>🌺</span><strong>पूजा विधि</strong><small>पर्व अनुसार जानकारी</small></button>
+      <button class="category-card" data-open="favorites"><span>❤️</span><strong>पसंदीदा</strong><small>आपकी सेव सामग्री</small></button>
+    </section>
+
+    <section class="quick-tools">
+      <div class="section-heading"><div><p class="eyebrow">दैनिक अभ्यास</p><h2>108 जाप काउंटर</h2></div></div>
+      <div class="counter-card">
+        <p class="muted">अपना मंत्र मन में दोहराते हुए गिनती करें</p>
+        <div id="countNumber" class="count-number">0 <small>/ 108</small></div>
+        <div class="progress-track"><div id="countProgress" class="progress-fill"></div></div>
+        <div class="counter-actions"><button id="minusCount" class="secondary-button" aria-label="एक कम करें">−</button><button id="countBtn" class="primary-button">जाप गिनें +1</button><button id="resetCount" class="secondary-button">रीसेट</button></div>
+        <p id="countMessage" class="muted" aria-live="polite">108 जाप पूरे होने पर संदेश दिखेगा।</p>
+      </div>
+    </section>
+
+    <section class="share-card">
+      <div><p class="eyebrow">शुभकामना बनाएँ</p><h2>नाम के साथ सुविचार फोटो</h2><p class="muted">अपना या किसी प्रियजन का नाम लिखकर शुभकामना बनाएँ।</p></div>
+      <label for="nameInput">नाम</label>
+      <input id="nameInput" type="text" maxlength="28" placeholder="जैसे: राहुल जी" autocomplete="name">
+      <label for="cardMessage">शुभकामना संदेश</label>
+      <select id="cardMessage">
+        <option>आपका दिन मंगलमय हो</option>
+        <option>आपके जीवन में सुख और शांति बनी रहे</option>
+        <option>ईश्वर आपकी सभी शुभ इच्छाएँ पूर्ण करें</option>
+        <option>सदैव प्रसन्न रहें और स्वस्थ रहें</option>
+      </select>
+      <button id="makeCardBtn" class="primary-button">फोटो बनाएँ</button>
+      <canvas id="greetingCanvas" width="1080" height="1080" class="greeting-canvas" aria-label="बनाई गई शुभकामना फोटो" hidden></canvas>
+      <div class="card-actions"><button id="downloadCardBtn" class="secondary-button" hidden>फोटो डाउनलोड करें</button><button id="shareCardBtn" class="primary-button" hidden>शेयर करें</button></div>
+      <p class="tiny muted">फोटो आपके डिवाइस पर तैयार होगी; नाम कहीं अपलोड नहीं होगा।</p>
+    </section>
+
+    <section class="info-card"><h2>पंचांग संबंधी सूचना</h2><p>पंचांग स्थान और स्थानीय सूर्योदय के अनुसार बदलता है। दैनिक जानकारी के लिए इंटरनेट आवश्यक है। स्रोत और शहर ऐप में दिखाए जाते हैं।</p></section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
+    <button data-home class="active"><span>⌂</span>होम</button>
+    <button data-open="search"><span>⌕</span>खोजें</button>
+    <button data-open="favorites"><span>♡</span>पसंदीदा</button>
+    <button data-open="settings"><span>⚙</span>सेटिंग</button>
+  </nav>
+
+  <dialog id="contentDialog" class="content-dialog">
+    <div class="dialog-header"><h2 id="dialogTitle">भक्ति सागर</h2><button id="closeDialog" class="icon-button" aria-label="बंद करें">✕</button></div>
+    <div id="dialogBody" class="dialog-body"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
