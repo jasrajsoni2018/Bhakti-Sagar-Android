@@ -11,6 +11,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEYSTORE_FILE: upload-key.jks
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -26,13 +32,18 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      - name: Build APK and AAB
+      - name: Decode signing key
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > upload-key.jks
+          test -s upload-key.jks
+
+      - name: Build signed APK and AAB
         run: gradle assembleDebug bundleRelease
 
-      - name: Upload APK and AAB
+      - name: Upload build files
         uses: actions/upload-artifact@v4
         with:
-          name: Bhakti-Sagar-Android-Build
+          name: Bhakti-Sagar-Signed-Build
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/bundle/release/*.aab
