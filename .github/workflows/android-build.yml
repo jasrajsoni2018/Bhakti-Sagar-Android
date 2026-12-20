@@ -39,6 +39,16 @@ jobs:
           test -s upload-key.jks
           ls -l upload-key.jks
 
+      - name: Verify signing key and passwords
+        run: |
+          keytool -certreq \
+            -keystore upload-key.jks \
+            -alias "$KEY_ALIAS" \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            -file /tmp/test-signing.csr
+          echo "Signing key verification successful"
+          
       - name: Build signed APK and AAB
         run: gradle assembleDebug bundleRelease
 
