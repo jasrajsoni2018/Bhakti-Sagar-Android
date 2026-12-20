@@ -1,4 +1,3 @@
-
 plugins {
     id 'com.android.application'
 }
@@ -18,6 +17,7 @@ android {
     signingConfigs {
         release {
             storeFile rootProject.file("upload-key.jks")
+            storeType "JKS"
             storePassword System.getenv("KEYSTORE_PASSWORD")
             keyAlias System.getenv("KEY_ALIAS")
             keyPassword System.getenv("KEY_PASSWORD")
@@ -31,3 +31,4 @@ android {
         }
     }
 }
+
