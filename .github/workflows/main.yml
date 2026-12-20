@@ -1,4 +1,4 @@
-name: Extract Bhakti Sagar Android ZIP
+name: Extract Android Files
 
 on:
   workflow_dispatch:
@@ -11,6 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract project
+
+      - name: Extract ZIP
         run: |
-          echo "Android project files are already extracted."
+          unzip -o Bhakti-Sagar-Android-Project.zip -d .
+
+      - name: Save Android files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app build.gradle gradle.properties settings.gradle README-ANDROID-HI.md
+          git commit -m "Add extracted Android project"
+          git push
